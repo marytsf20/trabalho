@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livro</title>
+</head>
+<style>
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgb(51, 167, 193);
+    }
+    
+    #container {
+        display: flex;
+        align-items: center;
+        height: 500px;
+        width: 900px;
+        border-radius: 25px;
+        color: white;
+        background-color: rgba(121, 194, 214, 0.693);
+        border: solid white 3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 100px;
+    }
+    
+    #quadrado {
+        height: 500px;
+        width: 500px;
+    }
+    
+    #letra {
+        font-size: 400px;
+        font-weight: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    #imagem {
+        height: 500px;
+        width: 500px;
+        border-radius: 25px;
+    }
+</style>
+
+<body>
+    <div id="container">
+        <div id="quadrado">
+            <span id="letra"></span>
+        </div>
+        <div id="imagem-container">
+            <img id="imagem">
+        </div>
+    </div>
+</body>
+
+<script>
+    var sintetizador = null
+
+    function falar(letra) {
+        sintetizador = new SpeechSynthesisUtterance(letra);
+        sintetizador.lang = "pt-BR";
+        sintetizador.rate = 0.9;
+        sintetizador.pitch = 1;
+
+        speechSynthesis.cancel();
+        speechSynthesis.speak(sintetizador);
+    }
+
+    //seleciona os elementos pelo id
+    letraJS = document.getElementById('letra');
+    imagemJS = document.getElementById('imagem');
+
+    function mostrarLetra(letra) {
+        letraMaiuscula = letra.toUpperCase();
+        letraJS.textContent = letraMaiuscula; //faz aparecer a letra
+
+        //seleciona vogais
+        if (letra == 'a' || letra == 'A') {
+            imagem.src = "https://static.biologianet.com/2020/05/abelha.jpg";
+            imagem.alt = "abelha";
+            imagem.style.display = 'block';
+        } else if (letra == 'e' || letra == 'E') {
+            imagem.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLUiGyzrDC7wyIMro4tHjtTo1haitr2Tk_iAFo7_iZnA&s=10";
+            imagem.alt = "elefante";
+            imagem.style.display = 'block';
+        } else if (letra == 'i' || letra == 'I') {
+            imagem.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT8GjdCZsAtFvzfMmb7S93JEbAcApUpHRgovRSR7Gnxg&s=10"
+            imagem.alt = "iglu";
+            imagem.style.display = 'block';
+        } else if (letra == 'o' || letra == 'O') {
+            imagem.src = "https://media.istockphoto.com/id/1394801910/pt/vetorial/realistic-human-ear-isolated-on-white-background-human-ear-organ-hearing-health-care.jpg?s=612x612&w=0&k=20&c=iY1tygNyK9mbzefEGIRWm2IyoVjwYwW_3vTQvDvt8A4=";
+            imagem.alt = "orelha";
+            imagem.style.display = 'block';
+        } else if (letra == 'u' || letra == 'U') {
+            imagem.src = "https://mondiniplantas.cdn.magazord.com.br/img/2025/05/produto/6876/uva-nubia-enxertada.jpg?ims=800x800";
+            imagem.alt = "uva";
+            imagem.style.display = 'block';
+        } else {
+            imagem.style.display = 'none';
+        }
+    }
+
+    document.addEventListener('keydown', function(event) {
+        tecla = event.key; //pega a tecla pressionada
+        //aciona as funções
+        mostrarLetra(tecla);
+        falar(tecla);
+    })
+</script>
+
+</html>

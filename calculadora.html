@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertor</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(31, 165, 165);
+        }
+        
+        #tabela {
+            background-color: rgba(29, 138, 138, 0.695);
+            color: white;
+            height: 400px;
+            width: 500px;
+            border: solid white 2px;
+            border-radius: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <table id="tabela">
+            <tr>
+                <td>Digite o número em binário:</td>
+            </tr>
+            <tr>
+                <td><input type="text" id="binario" placeholder="Ex: 101"></td>
+            </tr>
+            <tr>
+                <td>Digite o número em octal:</td>
+            </tr>
+            <tr>
+                <td><input type="text" id="octal" placeholder="Ex: 7"></td>
+            </tr>
+            <tr>
+                <td>Digite o número em decimal:</td>
+            </tr>
+            <tr>
+                <td><input type="text" id="decimal" placeholder="Ex: 13"></td>
+            </tr>
+            <tr>
+                <td>Digite o número em hexadecimal:</td>
+            </tr>
+            <tr>
+                <td><input type="text" id="hexadecimal" placeholder="Ex: A"></td>
+            </tr>
+        </table>
+    </div>
+</body>
+<script>
+    //converte para binario
+    function conversaoBinario(valor) {
+        let num = parseInt(valor, 2);
+        return {
+            octal: num.toString(8),
+            decimal: num,
+            hexadecimal: num.toString(16).toUpperCase()
+        }
+    }
+
+    //converte para octal
+    function conversaoOctal(valor) {
+        let num = parseInt(valor, 8);
+        return {
+            binario: num.toString(2),
+            decimal: num,
+            hexadecimal: num.toString(16).toUpperCase()
+        }
+    }
+
+    //converte para decimal
+    function conversaoDecimal(valor) {
+        let num = parseInt(valor, 10);
+        return {
+            binario: num.toString(2),
+            octal: num.toString(8),
+            hexadecimal: num.toString(16).toUpperCase()
+        }
+    }
+
+    //converte para hexadecimal
+    function conversaoHexa(valor) {
+        let num = parseInt(valor, 16);
+        return {
+            binario: num.toString(2),
+            octal: num.toString(8),
+            decimal: num
+        }
+    }
+
+    document.getElementById('binario').addEventListener('input', function() {
+        let bin = conversaoBinario(this.value);
+
+        document.getElementById('octal').value = bin.octal;
+        document.getElementById('decimal').value = bin.decimal;
+        document.getElementById('hexadecimal').value = bin.hexadecimal;
+
+    })
+
+    document.getElementById('octal').addEventListener('input', function() {
+        let oc = conversaoOctal(this.value);
+
+        document.getElementById('binario').value = oc.binario;
+        document.getElementById('decimal').value = oc.decimal;
+        document.getElementById('hexadecimal').value = oc.hexadecimal;
+
+    })
+
+    document.getElementById('decimal').addEventListener('input', function() {
+        let dec = conversaoDecimal(this.value);
+
+        document.getElementById('binario').value = dec.binario;
+        document.getElementById('octal').value = dec.octal;
+        document.getElementById('hexadecimal').value = dec.hexadecimal;
+
+    })
+
+    document.getElementById('hexadecimal').addEventListener('input', function() {
+        let hexa = conversaoHexa(this.value);
+
+        document.getElementById('binario').value = hexa.binario;
+        document.getElementById('octal').value = hexa.octal;
+        document.getElementById('decimal').value = hexa.decimal;
+
+    })
+</script>
+
+</html>
